@@ -5,6 +5,9 @@ civil aircraft, starting with the Cessna 172. It reads stability derivatives
 from AVL or from a configuration file, trims the aircraft and simulates its
 nonlinear response to control inputs.
 
+The project is at an early stage. It is meant for study and early design work, not
+for flight planning, pilot training or certification.
+
 ![Response to a rudder pulse](docs/images/rudder_pulse.png)
 
 ## Install
@@ -12,6 +15,8 @@ nonlinear response to control inputs.
 Python 3.11 or newer is required.
 
 ```
+git clone https://github.com/joseroberto1540/opendofin.git
+cd opendofin
 python -m venv .venv
 . .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
@@ -69,5 +74,22 @@ The tests cover the following at the cruise point (5000 ft, 220.1 ft/s):
 - The derivatives read from the AVL files match the coursework tables within 1 %.
 - Torque-free motion conserves angular momentum and rotational energy.
 
+Run them with `pytest`.
+
 These checks show that the equations are solved correctly for the given
 derivatives. They do not validate the model against flight test data.
+
+## Data and credits
+
+The Cessna 172 AVL geometry comes from a Flight Mechanics course assignment done
+by the author and a classmate at the Federal University of Santa Catarina (UFSC),
+Brazil. The reference derivatives are from J. Roskam, *Airplane Flight Dynamics*.
+See [docs/data_sources.md](docs/data_sources.md) for details.
+
+AVL is a separate program by Mark Drela and Harold Youngren and is not included.
+You need it only to generate data for a new aircraft. This project is not
+affiliated with the authors of AVL or with Cessna.
+
+## License
+
+[MIT](LICENSE).

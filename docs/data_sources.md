@@ -4,7 +4,7 @@
 |---|---|---|
 | Reference geometry, weight, inertias, derivatives, drag polar | J. Roskam, *Airplane Flight Dynamics*, Appendix B, Table B1 (Airplane A), copied from the author's Flight Mechanics coursework (UFSC, 2026) | Not yet checked against this edition of the book; see below |
 | Transfer functions in `tests/roskam_reference.py` | Same table, same route | Consistent with the derivatives above: the simulator reproduces them |
-| AVL geometry and run cases, `data/avl/geometry/` | The same coursework, done with a partner who authorised its use (stated by the author on 2026-12-24) | Names and comments translated to English; numbers unchanged |
+| AVL geometry and run cases, `data/avl/geometry/` | The same coursework, done with a classmate and used with their authorisation | Names and comments translated to English; numbers unchanged |
 | AVL results, `data/avl/results/` | Regenerated on 2026-12-24 with AVL 3.52 from those files | Match the coursework tables |
 | Engine power, 160 hp | Cessna 172R (IO-360-L2A), via the coursework | Roskam gives no engine data |
 | Propeller efficiency, 0.80 | Typical value | Assumption |
