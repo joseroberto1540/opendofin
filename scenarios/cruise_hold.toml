@@ -1,0 +1,9 @@
+name = "trimmed cruise, controls fixed"
+aircraft = "../aircraft/c172_roskam.toml"
+duration_s = 60.0
+step_s = 0.01
+
+[trim]
+airspeed_fps = 220.1
+altitude_ft = 5000.0
+

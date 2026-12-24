@@ -1,0 +1,36 @@
+# Cessna 172 with derivatives computed by AVL 3.52 (wing, tail and fuselage) at
+# the cruise point: 5000 ft, Mach 0.201, CL = 0.307.
+name = "Cessna 172 (AVL)"
+units = "english"
+
+[geometry]
+area = 174.0    # ft2
+chord = 4.9     # ft
+span = 36.0     # ft
+
+[mass]          # Roskam, Table B1
+weight_lb = 2650.0
+Ixx = 948.0     # slug ft2
+Iyy = 1346.0
+Izz = 1967.0
+Ixz = 0.0
+
+[propulsion]    # 172R engine; efficiency is a typical cruise value (assumption)
+shaft_power_hp = 160.0
+efficiency = 0.80
+
+[limits_deg]    # TO CONFIRM against the type certificate data sheet
+elevator = [-28.0, 23.0]   # positive trailing edge down
+aileron = [-17.5, 17.5]    # mean of 20 up and 15 down
+rudder = [-16.0, 16.0]
+
+[aero]
+avl_file = "../data/avl/results/c172_wing_tail_fuselage_cruise.st"
+CD0 = 0.0270                   # AVL is inviscid: drag polar from Roskam, Table B1
+K = 0.0531
+alpha_range_deg = [-8.0, 12.0] # assumed range of linear lift; no stall model
+
+# AVL does not compute the alpha-dot derivatives. They are zero unless given here:
+# [aero.derivatives]
+# CL_alphadot = 1.7
+# Cm_alphadot = -7.27

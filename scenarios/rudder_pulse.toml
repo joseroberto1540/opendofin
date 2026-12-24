@@ -1,0 +1,14 @@
+name = "1 deg rudder pulse for 1 s"
+aircraft = "../aircraft/c172_roskam.toml"
+duration_s = 30.0
+step_s = 0.01
+
+[trim]
+airspeed_fps = 220.1
+altitude_ft = 5000.0
+
+[[inputs]]
+channel = "rudder"
+deg = 1.0
+start_s = 1.0
+end_s = 2.0

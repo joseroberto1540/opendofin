@@ -1,0 +1,64 @@
+# Cessna 172, cruise at 5000 ft and 220.1 ft/s.
+# Derivatives: J. Roskam, Airplane Flight Dynamics, Appendix B, Table B1
+# (Airplane A), as transcribed in the author's Flight Mechanics coursework.
+name = "Cessna 172 (Roskam)"
+units = "english"
+
+[geometry]
+area = 174.0    # ft2
+chord = 4.9     # ft
+span = 36.0     # ft
+
+[mass]          # Roskam, Table B1
+weight_lb = 2650.0
+Ixx = 948.0     # slug ft2
+Iyy = 1346.0
+Izz = 1967.0
+Ixz = 0.0
+
+[propulsion]    # 172R engine; efficiency is a typical cruise value (assumption)
+shaft_power_hp = 160.0
+efficiency = 0.80
+
+[limits_deg]    # TO CONFIRM against the type certificate data sheet
+elevator = [-28.0, 23.0]   # positive trailing edge down
+aileron = [-17.5, 17.5]    # mean of 20 up and 15 down
+rudder = [-16.0, 16.0]
+
+[aero]
+CD0 = 0.0270
+K = 0.0531                     # from CD1 = 0.032 at CL1 = 0.307
+alpha_range_deg = [-8.0, 12.0] # assumed range of linear lift; no stall model
+
+[aero.reference]
+# Alpha and elevator are measured from the cruise trim point, so the trimmed
+# elevator angle is not an absolute deflection.
+CL = 0.307
+Cm = 0.0
+alpha_deg = 0.0
+elevator_deg = 0.0
+
+[aero.derivatives]             # per rad, stability axes
+CL_alpha = 4.41
+CL_alphadot = 1.7
+CL_q = 3.9
+CL_elevator = 0.430
+Cm_alpha = -0.613
+Cm_alphadot = -7.27
+Cm_q = -12.4
+Cm_elevator = -1.122
+CY_beta = -0.393
+CY_p = -0.075
+CY_r = 0.214
+CY_aileron = 0.0
+CY_rudder = 0.187
+Cl_beta = -0.0923
+Cl_p = -0.484
+Cl_r = 0.0798
+Cl_aileron = 0.229
+Cl_rudder = 0.0147
+Cn_beta = 0.0587
+Cn_p = -0.0278
+Cn_r = -0.0937
+Cn_aileron = -0.0216
+Cn_rudder = -0.0645

@@ -1,0 +1,114 @@
+Cessna 172 - wing+tail
+# Units: ft, slug, s
+# AVL axes: x aft, y right wing, z up.
+# Origin: x = firewall front face (FS 0); z = thrust line.
+#Mach
+0.0
+#IYsym  IZsym  Zsym
+ 0      0      0.0
+#Sref    Cref    Bref   (Roskam, Table B1)
+174.000  4.900  36.000
+#Xref    Yref    Zref   (CG at 26.4% MAC; Zref is an estimate)
+3.45193  0.0  0.0000
+#CDp (parasite drag not included here; CDo is set in the .run case)
+0.0
+#===============================================================
+SURFACE
+Wing
+#Nchord  Cspace
+12  1.0
+YDUPLICATE
+0.0
+ANGLE
+0.0
+# NACA 2412 throughout. Incidence +1.5 deg on the constant-chord panel
+# (to WS 100), then linear to -1.5 deg at the tip.
+# Planform: 64 in chord to WS 100; linear to 44 in at WS 208; extrapolated
+# to the tip (y = 18 ft, 42.52 in chord). Geometric area 174.70 ft2 (Sref = 174).
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc     Nspan  Sspace
+     2.04351    0.00000    1.87000    5.33333    1.5000    12    1.00
+NACA
+2412
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc     Nspan  Sspace
+     2.04351    8.33333    2.12169    5.33333    1.5000    14    1.00
+NACA
+2412
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+aileron    -1.00   0.7741   0. 0. 0.    -1.0
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc     Nspan  Sspace
+     2.51018   17.33333    2.39353    3.66667   -1.2931     2    1.00
+NACA
+2412
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+aileron    -1.00   0.7741   0. 0. 0.    -1.0
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc
+     2.54475   18.00000    2.41366    3.54321   -1.5000
+NACA
+2412
+#===============================================================
+SURFACE
+Horizontal_Tail
+#Nchord  Cspace
+8  1.0
+YDUPLICATE
+0.0
+ANGLE
+0.000
+# Elevator from y = 0.70 ft to the tip; cf/c = 0.4738 (area 14.53 ft2).
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc     Nspan  Sspace
+    16.70000    0.00000   -0.59000    3.96811    0.0000     4    1.00
+NACA
+0012
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc     Nspan  Sspace
+    16.79391    0.70000   -0.59000    3.77449    0.0000    12    1.00
+NACA
+0012
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+elevator   1.00   0.5262   0. 0. 0.     1.0
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc
+    17.46019    5.66667   -0.59000    2.40071    0.0000
+NACA
+0012
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+elevator   1.00   0.5262   0. 0. 0.     1.0
+#===============================================================
+SURFACE
+Vertical_Tail
+#Nchord  Cspace   Nspan  Sspace
+8  1.0  10  1.0
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc
+    15.69200    0.00000   -0.30000    5.22800    0.0000
+NACA
+0012
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+rudder       -1.00   0.6020   0. 0. 0.     1.0
+#---------------------------------------------------------------
+SECTION
+#  Xle        Yle        Zle        Chord      Ainc
+    21.21000    0.00000    4.70000    2.24000    0.0000
+NACA
+0012
+CONTROL
+#Cname     Cgain   Xhinge   HingeVec(x y z)   SgnDup
+rudder       -1.00   0.6020   0. 0. 0.     1.0

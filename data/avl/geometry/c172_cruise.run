@@ -1,0 +1,43 @@
+
+ ---------------------------------------------
+ Run case  1:  Cruise_5000ft
+
+ alpha        ->  CL          =  0.30700
+ beta         ->  beta        =   0.00000
+ pb/2V        ->  pb/2V       =   0.00000
+ qc/2V        ->  qc/2V       =   0.00000
+ rb/2V        ->  rb/2V       =   0.00000
+ elevator     ->  Cm pitchmom =   0.00000
+ aileron      ->  Cl roll mom =   0.00000
+ rudder       ->  Cn yaw  mom =   0.00000
+
+ alpha     =   0.00000     deg
+ beta      =   0.00000     deg
+ pb/2V     =   0.00000
+ qc/2V     =   0.00000
+ rb/2V     =   0.00000
+ CL        =   0.30700
+ CDo       =   0.02700
+ bank      =   0.00000     deg
+ elevation =   0.00000     deg
+ heading   =   0.00000     deg
+ Mach      =   0.20100
+ velocity  =   220.10000     Lunit/Tunit
+ density   =   0.0020482     Munit/Lunit^3
+ grav.acc. =   32.17400     Lunit/Tunit^2
+ turn_rad. =   0.00000     Lunit
+ load_fac. =   1.00000
+ X_cg      =   3.45193     Lunit
+ Y_cg      =   0.00000     Lunit
+ Z_cg      =   0.00000     Lunit
+ mass      =   82.36464     Munit
+ Ixx       =   948.00000     Munit-Lunit^2
+ Iyy       =   1346.00000     Munit-Lunit^2
+ Izz       =   1967.00000     Munit-Lunit^2
+ Ixy       =   0.00000     Munit-Lunit^2
+ Iyz       =   0.00000     Munit-Lunit^2
+ Izx       =   0.00000     Munit-Lunit^2
+ visc CL_a =   0.00000
+ visc CL_u =   0.00000
+ visc CM_a =   0.00000
+ visc CM_u =   0.00000
