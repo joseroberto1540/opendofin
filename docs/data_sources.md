@@ -8,7 +8,7 @@
 | AVL results, `data/avl/results/` | Regenerated on 2026-12-24 with AVL 3.52 from those files | Match the coursework tables |
 | Engine power, 160 hp | Cessna 172R (IO-360-L2A), via the coursework | Roskam gives no engine data |
 | Propeller efficiency, 0.80 | Typical value | Assumption |
-| Control surface limits | Entered from general knowledge of the type | **Confirm against the type certificate data sheet** |
+| Control surface limits | [EASA TCDS IM.A.051](https://www.easa.europa.eu/es/downloads/7423/en), Issue 11, 17 November 2025, Model 172R and 172S, item 21: elevator 28° up and 23° down, aileron 20° up and 15° down, rudder 17°44' each way perpendicular to the hinge | Checked on 2026-12-24. The aileron input is one value for both sides, so its limit is the 17.5° mean (a modelling choice) |
 | Range of alpha for linear lift | Chosen for this project | Assumption |
 
 The airplane in Roskam's table weighs 2650 lb and does not match a production

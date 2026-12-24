@@ -20,10 +20,10 @@ Ixz = 0.0
 shaft_power_hp = 160.0
 efficiency = 0.80
 
-[limits_deg]    # TO CONFIRM against the type certificate data sheet
+[limits_deg]    # EASA TCDS IM.A.051 Issue 11 (172R and 172S)
 elevator = [-28.0, 23.0]   # positive trailing edge down
 aileron = [-17.5, 17.5]    # mean of 20 up and 15 down
-rudder = [-16.0, 16.0]
+rudder = [-17.733, 17.733] # 17 deg 44 min, perpendicular to the hinge
 
 [aero]
 CD0 = 0.0270

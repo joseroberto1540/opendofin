@@ -81,8 +81,9 @@ def test_trim_refuses_impossible_conditions(roskam):
 
 
 def test_controls_are_limited(roskam):
-    limited = Controls(elevator=1.0, aileron=-1.0, throttle=2.0).limited(roskam)
-    assert np.degrees([limited.elevator, limited.aileron]) == pytest.approx([23, -17.5])
+    limited = Controls(elevator=1.0, aileron=-1.0, rudder=1.0, throttle=2.0).limited(roskam)
+    deflections = np.degrees([limited.elevator, limited.aileron, limited.rudder])
+    assert deflections == pytest.approx([23, -17.5, 17 + 44 / 60], abs=1e-3)
     assert limited.throttle == 1.0
 
 
