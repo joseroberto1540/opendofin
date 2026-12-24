@@ -44,8 +44,8 @@ def test_deflections_are_radians(root):
 def test_rejects_other_files_and_truncated_files(root, tmp_path):
     with pytest.raises(ValueError, match="Stability-axis"):
         read_stability_file(root / RESULTS / "c172_wing_tail_cruise.sys")
-    text = (root / RESULTS / "c172_wing_tail_cruise.st").read_text()
+    text = (root / RESULTS / "c172_wing_tail_cruise.st").read_text(encoding="utf-8")
     cut = tmp_path / "cut.st"
-    cut.write_text(text[: text.index("roll rate")])
+    cut.write_text(text[: text.index("roll rate")], encoding="utf-8")
     with pytest.raises(ValueError, match="missing derivatives"):
         read_stability_file(cut)

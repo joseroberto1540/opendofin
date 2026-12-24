@@ -41,7 +41,7 @@ def test_loader_converts_units(roskam):
 
 
 def test_loader_reports_bad_files(root, tmp_path):
-    text = (root / "aircraft" / "c172_roskam.toml").read_text()
+    text = (root / "aircraft" / "c172_roskam.toml").read_text(encoding="utf-8")
     for old, new, message in (
         ("Cm_q = -12.4", "", "missing derivative Cm_q"),
         ("Cm_q = -12.4", "Cm_q = -12.4\nCmq = 1.0", "unknown derivatives: Cmq"),
@@ -50,7 +50,7 @@ def test_loader_reports_bad_files(root, tmp_path):
     ):
         assert old in text
         file = tmp_path / "bad.toml"
-        file.write_text(text.replace(old, new))
+        file.write_text(text.replace(old, new), encoding="utf-8")
         with pytest.raises(ValueError, match=message):
             load_aircraft(file)
 

@@ -81,11 +81,12 @@ def test_scenario_inputs_switch_on_time(root):
 
 def test_command_line(root, tmp_path, capsys):
     scenario = tmp_path / "short.toml"
-    text = (root / "scenarios" / "aileron_pulse_avl.toml").read_text()
-    scenario.write_text(text.replace("30.0", "3.0").replace("../aircraft", str(
-        (root / "aircraft").as_posix())))
+    text = (root / "scenarios" / "aileron_pulse_avl.toml").read_text(encoding="utf-8")
+    text = text.replace("30.0", "3.0").replace(
+        "../aircraft", (root / "aircraft").as_posix())
+    scenario.write_text(text, encoding="utf-8")
     assert main(["simulate", str(scenario), "--out", str(tmp_path)]) == 0
-    assert (tmp_path / "short.csv").read_text().splitlines()[0] == ",".join(COLUMNS)
+    assert (tmp_path / "short.csv").read_text(encoding="utf-8").splitlines()[0] == ",".join(COLUMNS)
     assert (tmp_path / "short.png").stat().st_size > 10_000
 
     c172 = str(root / "aircraft" / "c172_avl.toml")
